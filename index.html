@@ -10,6 +10,9 @@
   <h1>Canvas 2D Paint</h1>
 
   <div class="toolbar">
+    <button id="drawBtn" title="Draw mode">D</button>
+    <button id="eraseBtn" title="Erase mode">E</button>
+
     <label>Tool:
       <select id="tool">
         <option value="brush">Brush</option>
@@ -17,6 +20,7 @@
         <option value="rect">Rectangle</option>
         <option value="circle">Circle</option>
         <option value="eraser">Eraser</option>
+        <option value="stamp">Stamp (star)</option>
       </select>
     </label>
 
@@ -28,15 +32,15 @@
 
     <label><input type="checkbox" id="fill"> Fill shapes</label>
 
-    <button id="undo">Undo</button>
-    <button id="clear">Clear</button>
+    <button id="undo" title="Undo">&#8634;</button>
+    <button id="clear" title="Clean canvas">C</button>
     <button id="save">Save PNG</button>
     <button id="demo">Draw demo</button>
   </div>
 
   <canvas id="canvas" width="900" height="500"></canvas>
 
-  <p class="hint">Tip: Ctrl+Z = undo. Shapes are previewed while you drag.</p>
+  <p class="hint">Tip: D = draw, E = erase, &#8634; = undo (Ctrl+Z), C = clean. Stamp places a star where you click.</p>
 
   <script src="script.js"></script>
 </body>
