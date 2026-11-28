@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canvas 2D Paint</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Canvas 2D Paint</h1>
+
+  <div class="toolbar">
+    <label>Tool:
+      <select id="tool">
+        <option value="brush">Brush</option>
+        <option value="line">Line</option>
+        <option value="rect">Rectangle</option>
+        <option value="circle">Circle</option>
+        <option value="eraser">Eraser</option>
+      </select>
+    </label>
+
+    <label>Color: <input type="color" id="color" value="#e63946"></label>
+
+    <label>Size: <input type="range" id="size" min="1" max="50" value="5">
+      <span id="sizeValue">5</span>
+    </label>
+
+    <label><input type="checkbox" id="fill"> Fill shapes</label>
+
+    <button id="undo">Undo</button>
+    <button id="clear">Clear</button>
+    <button id="save">Save PNG</button>
+    <button id="demo">Draw demo</button>
+  </div>
+
+  <canvas id="canvas" width="900" height="500"></canvas>
+
+  <p class="hint">Tip: Ctrl+Z = undo. Shapes are previewed while you drag.</p>
+
+  <script src="script.js"></script>
+</body>
+</html>
