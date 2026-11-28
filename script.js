@@ -44,6 +44,23 @@ function saveState() {
   if (history.length > 30) history.shift(); // don't keep too many
 }
 
+// stamp: small monochrome star drawn at click position
+function drawStamp(x, y) {
+  const size = Number(sizeInput.value) * 2 + 10;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = "black";
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 === 0 ? size : size / 2.5;
+    const angle = (Math.PI / 5) * i - Math.PI / 2;
+    ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
 function drawShape(x, y) {
   const tool = toolSelect.value;
   ctx.beginPath();
@@ -75,6 +92,12 @@ canvas.addEventListener("mousedown", (e) => {
   setupStyle();
   snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
 
+  if (toolSelect.value === "stamp") {
+    drawStamp(startX, startY);
+    isDrawing = false;
+    return;
+  }
+
   if (toolSelect.value === "brush" || toolSelect.value === "eraser") {
     ctx.beginPath();
     ctx.moveTo(startX, startY);
@@ -104,6 +127,13 @@ canvas.addEventListener("mouseup", stopDrawing);
 canvas.addEventListener("mouseleave", stopDrawing);
 
 // ---- buttons ----
+
+document.getElementById("drawBtn").addEventListener("click", () => {
+  toolSelect.value = "brush";
+});
+document.getElementById("eraseBtn").addEventListener("click", () => {
+  toolSelect.value = "eraser";
+});
 
 sizeInput.addEventListener("input", () => {
   sizeValue.textContent = sizeInput.value;
